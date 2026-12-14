@@ -26,3 +26,15 @@ func ExtrudeQuadsBytewise(dst, src []byte) {
 		exp[127] = input[126] >> 2
 	}
 }
+
+// in-place extrude through the scalar ExtrudeQuadsBytewise, which reads src and writes dst
+func extrudeQuadsGo(buf []byte) {
+	count := len(buf) / 128
+	if count == 0 {
+		return
+	}
+
+	src := make([]byte, count*127)
+	copy(src, buf[:count*127])
+	ExtrudeQuadsBytewise(buf, src)
+}
