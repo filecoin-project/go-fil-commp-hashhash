@@ -27,10 +27,12 @@ func extrudeQuadsAvx512Core(buf *byte, count uint64)
 //go:noescape
 func extrudeQuads4xAvx512Core(buf *byte, count uint64)
 
-// the kernel uses VPSHLDQ, which is AVX-512 VBMI2
+// the kernel uses VPSHLDQ, which is AVX-512 VBMI2 + VL
 // Skylake-X and Cascade Lake have AVX-512 without it and stay on SSE
 func init() {
-	if cpu.X86.HasAVX512 && cpu.X86.HasAVX512VBMI2 {
+	// by default no VM products ship a CPU model with VBMI2 without VL
+	// but in theory it's possible. eg. start qemu with -cpu host,-avx512vl on a VBMI2 capable host
+	if cpu.X86.HasAVX512 && cpu.X86.HasAVX512VBMI2 && cpu.X86.HasAVX512VL {
 		extrudeFunc = extrudeQuadsAvx512
 	}
 }

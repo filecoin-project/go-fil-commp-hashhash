@@ -40,8 +40,13 @@ import "golang.org/x/sys/cpu"
 //go:noescape
 func pairwiseReduceBufferX16Soa(buf *byte, byteLen int, outPairCount int)
 
+func canReduceAVX512() bool {
+	// the VL+BW check covers only old Xeon Phi 72xx, every other AVX512 CPU has both
+	return cpu.X86.HasAVX512 && cpu.X86.HasAVX512VL && cpu.X86.HasAVX512BW
+}
+
 func init() {
-	if cpu.X86.HasAVX512 {
+	if canReduceAVX512() {
 		simdReduceFunc = func(buf []byte, byteLen, outPairCount int) {
 			pairwiseReduceBufferX16Soa(&buf[0], byteLen, outPairCount)
 		}

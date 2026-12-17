@@ -24,7 +24,7 @@
 //   actual kernel - manages own stack (832B frame + 6 GPR saves)
 //   wrapper+inner split required on x86 for Go runtime SPWRITE
 //
-// Dispatch: init() fires only on (AVX2 && !AVX-512) so x16 wins when both
+// Dispatch: init() fires only on (AVX2 && !canReduceAVX512) so x16 wins when both
 // are available. On AVX-512-only machines simdReduceFunc is set by
 // reduce_p9_amd64.go; this file leaves it alone.
 
@@ -36,7 +36,7 @@ import "golang.org/x/sys/cpu"
 func pairwiseReduceBufferX8Avx2(buf *byte, byteLen int, outPairCount int)
 
 func init() {
-	if cpu.X86.HasAVX2 && !cpu.X86.HasAVX512 {
+	if cpu.X86.HasAVX2 && !canReduceAVX512() {
 		simdReduceFunc = func(buf []byte, byteLen, outPairCount int) {
 			pairwiseReduceBufferX8Avx2(&buf[0], byteLen, outPairCount)
 		}
