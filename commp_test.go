@@ -54,6 +54,12 @@ func TestCommP(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	runRandomCases(t, tests)
+}
+
+// runRandomCases checks each case against the go-random byte stream (seed
+// 1337) the fixtures were generated from, as parallel subtests.
+func runRandomCases(t *testing.T, tests []testCase) {
 	for _, test := range tests {
 		test := test
 		t.Run(fmt.Sprintf("%d", test.PayloadSize), func(t *testing.T) {
@@ -107,7 +113,7 @@ func TestCommP(t *testing.T) {
 				t.Fatal(err)
 			}
 			if randErr != nil {
-				t.Fatal(err)
+				t.Fatal(randErr)
 			}
 		})
 	}
