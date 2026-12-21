@@ -220,6 +220,7 @@ func (cp *Calc) Write(input []byte) (int, error) {
 
 	if MaxPiecePayload <
 		(cp.quadsEnqueued*uint64(quadPayload))+
+			uint64(len(cp.buffer))+
 			uint64(len(input)) {
 		return 0, xerrors.Errorf(
 			"writing additional %d bytes to the accumulator would overflow the maximum supported unpadded piece size %d",
