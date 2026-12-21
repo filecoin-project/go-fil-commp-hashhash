@@ -6731,9 +6731,9 @@ batch_loop_soa:
 	QUAD $0x0000028824ac894c // movq %r13, 648(%rsp)
 	QUAD $0x0000029024b4894c // movq %r14, 656(%rsp)
 	LEAQ LS_EVEN_IDX<>(SB), AX
-	LONG $0x487d7162; WORD $0x286f // vmovdqa32 (%rax), %zmm13
+	LONG $0x487e7162; WORD $0x286f // vmovdqu32 (%rax), %zmm13
 	LEAQ LS_ODD_IDX<>(SB), AX
-	LONG $0x487d7162; WORD $0x306f // vmovdqa32 (%rax), %zmm14
+	LONG $0x487e7162; WORD $0x306f // vmovdqu32 (%rax), %zmm14
 	LONG $0x487e5162; WORD $0x0c6f; BYTE $0x24 // vmovdqu32 0(%r12), %zmm9
 	QUAD $0x0824546f487e5162 // vmovdqu32 512(%r12), %zmm10
 	LONG $0x48155262; WORD $0xd936 // vpermd %zmm9, %zmm13, %zmm11
@@ -9892,9 +9892,9 @@ batch_tail_soa:
 	QUAD $0x0000028824ac894c // movq %r13, 648(%rsp)
 	QUAD $0x0000029024b4894c // movq %r14, 656(%rsp)
 	LEAQ LS_EVEN_IDX<>(SB), AX
-	LONG $0x487d7162; WORD $0x286f // vmovdqa32 (%rax), %zmm13
+	LONG $0x487e7162; WORD $0x286f // vmovdqu32 (%rax), %zmm13
 	LEAQ LS_ODD_IDX<>(SB), AX
-	LONG $0x487d7162; WORD $0x306f // vmovdqa32 (%rax), %zmm14
+	LONG $0x487e7162; WORD $0x306f // vmovdqu32 (%rax), %zmm14
 	LONG $0x487e5162; WORD $0x0c6f; BYTE $0x24 // vmovdqu32 0(%r12), %zmm9
 	LONG $0x4815c262; WORD $0xc136 // vpermd %zmm9, %zmm13, %zmm16
 	LONG $0x480d4262; WORD $0xc136 // vpermd %zmm9, %zmm14, %zmm24
