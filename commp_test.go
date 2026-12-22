@@ -441,3 +441,18 @@ func TestReuseAfterShortDigest(t *testing.T) {
 		t.Errorf("Expected piece size 128, got %d", size)
 	}
 }
+
+func TestWriteOverflowAccountsForBufferedBytes(t *testing.T) {
+	cp := &Calc{}
+	// Simulate state where quadsEnqueued + buffered bytes already equal MaxPiecePayload.
+	cp.quadsEnqueued = (MaxPiecePayload / uint64(quadPayload)) - 1
+	cp.buffer = make([]byte, quadPayload)
+
+	n, err := cp.Write([]byte{1})
+	if err == nil {
+		t.Fatalf("expected overflow error when quadsEnqueued*127 + len(buffer) + len(input) > MaxPiecePayload, got n=%d err=nil", n)
+	}
+	if n != 0 {
+		t.Fatalf("expected 0 bytes written on overflow error, got %d", n)
+	}
+}
